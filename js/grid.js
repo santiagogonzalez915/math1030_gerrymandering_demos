@@ -19,6 +19,9 @@ export function createEmptyGrid(rows, cols) {
  * All cells start with districtId: null. Distribution: first 13 cells (row-major) have (1, 0), next 12 have (0, 1).
  * @returns {Array<Array<{ partyA: number, partyB: number, districtId: number | null }>>}
  */
+/**
+ * Returns a fixed 5×5 preset grid with 13 Party A votes and 12 Party B votes total.
+ */
 export function getPreset() {
   const rows = 5;
   const cols = 5;
@@ -36,6 +39,55 @@ export function getPreset() {
   }
   return grid;
 }
+
+/**
+ * Returns a 6×6 preset: 18 A, 18 B (even split).
+ */
+export function getPreset2() {
+  const rows = 6;
+  const cols = 6;
+  const grid = createEmptyGrid(rows, cols);
+  let count = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (count < 18) {
+        grid[r][c] = { partyA: 1, partyB: 0, districtId: null };
+      } else {
+        grid[r][c] = { partyA: 0, partyB: 1, districtId: null };
+      }
+      count++;
+    }
+  }
+  return grid;
+}
+
+/**
+ * Returns a 4×4 preset: 8 A, 8 B.
+ */
+export function getPreset3() {
+  const rows = 4;
+  const cols = 4;
+  const grid = createEmptyGrid(rows, cols);
+  let count = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (count < 8) {
+        grid[r][c] = { partyA: 1, partyB: 0, districtId: null };
+      } else {
+        grid[r][c] = { partyA: 0, partyB: 1, districtId: null };
+      }
+      count++;
+    }
+  }
+  return grid;
+}
+
+/** Presets list for UI: { id, name, getGrid } */
+export const PRESETS = [
+  { id: 'default', name: 'Default (5×5)', getGrid: getPreset },
+  { id: 'preset2', name: '6×6 even', getGrid: getPreset2 },
+  { id: 'preset3', name: '4×4', getGrid: getPreset3 },
+];
 
 /**
  * Returns a list of district descriptors for a fixed number of districts.

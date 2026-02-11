@@ -8,3 +8,77 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
   background: #f5f5f5;
 }
+
+#app {
+  padding: 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.controls {
+  margin-bottom: 0.75rem;
+}
+
+.controls button {
+  margin-right: 0.25rem;
+}
+
+.controls button.active {
+  font-weight: 600;
+}
+
+.controls button:focus-visible,
+.controls select:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.instructions {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.results {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.totals {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.grid-row {
+  display: flex;
+  gap: 0;
+}
+
+.grid-cell {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.grid-cell.district-1 { background: rgba(100, 149, 237, 0.2); }
+.grid-cell.district-2 { background: rgba(237, 100, 100, 0.2); }
+.grid-cell.district-3 { background: rgba(100, 237, 149, 0.2); }
+.grid-cell.district-4 { background: rgba(237, 200, 100, 0.2); }
+.grid-cell.district-5 { background: rgba(200, 100, 237, 0.2); }
+.grid-cell.district-6 { background: rgba(100, 237, 237, 0.2); }
+.grid-cell.district-7 { background: rgba(237, 237, 100, 0.2); }
+
+.grid-cell:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 1px;
+}
